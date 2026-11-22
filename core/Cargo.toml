@@ -1,0 +1,13 @@
+[package]
+name = "mtkbt-core"
+version = "0.1.0"
+description = "Bluetooth MediaTek MT7961 по USB без привязки к ОС: файл прошивки, служебные команды WMT и включение адаптера"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+simulate = []
+
+[dependencies]

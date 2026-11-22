@@ -1,0 +1,7 @@
+[[drivers]]
+name = "MediaTek MT7961 Bluetooth"
+class = 224
+subclass = 1
+protocol = 1
+ids = { 0x0489 = [0xe0cd] }
+command = ["mtkbtd", "$SCHEME", "$PORT", "$IF_NUM"]

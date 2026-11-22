@@ -1,0 +1,80 @@
+schema = 3
+
+[driver]
+id = "mtkbt-7961"
+family = "mtkbt"
+name = "mtkbt"
+category = "wireless"
+status = "alpha"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/Redox-openDriver/mtkbt-7961"
+keywords = ["bluetooth", "mediatek", "mt7961", "mt7921", "a2dp", "sbc", "avrcp", "headphones", "usb", "Redox"]
+default_language = "ru"
+
+[tags]
+vendor = ["mediatek", "foxconn"]
+class = ["bluetooth"]
+device = ["usb:0489:e0cd"]
+bus = ["usb"]
+os = ["linux", "redox"]
+arch = ["x86_64"]
+libc = ["glibc"]
+integration = ["xhcid"]
+laptop = ["lenovo-thinkbook-16-g6-abp-21kk"]
+language = ["ru", "en"]
+
+[text.ru]
+title = "Открытый драйвер Bluetooth MediaTek MT7961"
+summary = "Bluetooth ThinkBook 16 G6 ABP для Redox: прошивка по WMT, хост vinculum и звук на наушники по A2DP."
+description = """
+mtkbt включает адаптер MediaTek MT7961 так же, как Linux, и отдаёт пакеты HCI библиотеке vinculum.
+На Linux утилита разбирает прошивку, показывает план включения на симуляторе, сверяет раскладку USB и разбирает записи btmon, не трогая адаптер.
+Демон для Redox собран, но на железе ещё не запускался.
+"""
+disclaimer = "Независимый открытый проект. Не связан с Lenovo и MediaTek; названия указаны только для обозначения совместимого оборудования. Прошивка MediaTek в проект не входит."
+features = [
+  "загрузка прошивки по WMT, секции, которые уже в чипе, пропускаются",
+  "звук на наушники по A2DP с кодеком SBC, громкость и кнопки по AVRCP",
+  "сопряжение только в режиме сопряжения, ключи в закрытом файле",
+  "разбор записей btmon со скрытыми ключами",
+]
+
+[text.en]
+title = "Open MediaTek MT7961 Bluetooth driver"
+summary = "ThinkBook 16 G6 ABP Bluetooth on Redox: firmware over WMT, the vinculum host and A2DP sound to headphones."
+description = """
+mtkbt switches the MediaTek MT7961 adapter on the way Linux does and hands HCI packets to the vinculum library.
+On Linux a tool reads the firmware, plays the bring-up against a simulated chip, checks the USB layout and reads btmon captures without touching the adapter.
+The Redox daemon builds but has not run on the hardware yet.
+"""
+disclaimer = "An independent open project. Not affiliated with Lenovo or MediaTek; the names only identify compatible hardware. The MediaTek firmware is not part of the project."
+features = [
+  "firmware loading over WMT, skipping sections already in the chip",
+  "A2DP sound with SBC to headphones, volume and buttons over AVRCP",
+  "pairing only in pairing mode, keys kept in a private file",
+  "btmon captures read with keys hidden",
+]
+
+[[device]]
+bus = "usb"
+vendor = "MediaTek (Foxconn 0489)"
+model = "MT7961 Bluetooth (0489:e0cd)"
+kind = "Bluetooth 5.3 controller, part of the MT7921 Wi-Fi combo chip"
+laptops = ["Lenovo ThinkBook 16 G6 ABP (21KK)"]
+
+[platform.linux]
+status = "alpha"
+components = ["mtkbt-dev"]
+requirements = ["sysfs; zstd for compressed firmware; btmon for captures"]
+
+[platform.redox]
+status = "research"
+components = ["mtkbtd"]
+requirements = ["xhcid with control, interrupt and bulk transfers", "the MediaTek firmware file, uncompressed"]
+
+[links]
+readme = "README.md"
+protocol = "PROTOCOL.md"
+library = "https://github.com/Redox-openDriver/vinculum"
+messages = "https://github.com/Redox-openDriver/drv-i18n"
